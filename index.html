@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bali Crime & Asset Watch</title>
+<style>
+:root{--bg:#f3f5f8;--ink:#172536;--muted:#64748b;--line:#e2e8f0;--blue:#183b56;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142b40,#24516a);color:white;padding:30px max(20px,calc((100% - 1180px)/2))}
+header small{letter-spacing:.14em;color:#c7d7e4;font-weight:700}h1{font-size:clamp(26px,4vw,42px);line-height:1.1;margin:10px 0}header p{color:#d7e3ec;max-width:720px}
+main{max-width:1180px;margin:24px auto;padding:0 18px}.notice{background:#fff8e7;border:1px solid #f0d99d;padding:14px 16px;border-radius:12px;color:#72551a;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 8px #17253608}
+.metric{font-size:28px;font-weight:750;margin:6px 0}.muted{color:var(--muted);font-size:13px}
+section{margin:24px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}h2{font-size:20px;margin:0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}input,select{padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);min-width:170px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}th{background:#edf2f6;color:#425466}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:#e8f1f7;color:#24516a;font-size:12px;font-weight:650}
+.empty{text-align:center;color:var(--muted);padding:28px}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.item{padding:14px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+a{color:#1b5b83}footer{max-width:1180px;margin:30px auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.cards2{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.card{padding:13px}.metric{font-size:23px}th,td{padding:9px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><small>PORTAL DATA PUBLIK · BALI, INDONESIA</small><h1>BALI CRIME &amp; ASSET WATCH</h1>
+<p>Dasbor pemantauan kasus kriminalitas, perkembangan proses hukum, dan transparansi kepemilikan aset berdasarkan sumber yang dapat diverifikasi.</p></header>
+<main>
+<div class="notice"><b>Standar publikasi:</b> Data ditampilkan berdasarkan wilayah dan jenis perkara, bukan etnis atau suku. Dugaan harus dibedakan dari fakta hukum. Identitas pribadi dan foto non-publik tidak dipublikasikan; koreksi dan hak jawab harus tersedia.</div>
+<div class="grid">
+<div class="card"><div class="muted">Kasus terverifikasi</div><div class="metric">—</div><div class="muted">Belum ada data yang diimpor</div></div>
+<div class="card"><div class="muted">Kasus dalam penelusuran</div><div class="metric">—</div><div class="muted">Perlu pemeriksaan sumber</div></div>
+<div class="card"><div class="muted">Wilayah tercakup</div><div class="metric">9</div><div class="muted">Kabupaten/kota di Bali</div></div>
+<div class="card"><div class="muted">Arsip sumber</div><div class="metric">0</div><div class="muted">Artikel/dokumen terindeks</div></div>
+</div>
+<section><div class="section-head"><h2>Penelusuran kasus</h2><span class="pill">Data contoh: kosong</span></div>
+<div class="filters"><input id="q" placeholder="Cari kasus / kata kunci…"><select id="area"><option value="">Semua wilayah</option><option>Denpasar</option><option>Badung</option><option>Gianyar</option><option>Tabanan</option><option>Bangli</option><option>Klungkung</option><option>Karangasem</option><option>Buleleng</option><option>Jembrana</option></select><select id="type"><option value="">Semua kategori</option><option>Korupsi</option><option>Penipuan / penggelapan</option><option>Pencurian / perampokan</option><option>Kekerasan</option><option>Kejahatan siber</option><option>Pelanggaran pertanahan / aset</option></select></div>
+<div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>Kasus</th><th>Wilayah</th><th>Kategori</th><th>Status verifikasi</th><th>Sumber</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">Belum ada data. Tambahkan hanya kasus dengan sumber yang dapat diperiksa.</td></tr></tbody></table></div>
+</section>
+<section class="cards2">
+<div class="card"><h2>Statistik kriminalitas</h2><p class="muted">Kelompokkan berdasarkan jenis tindak pidana, tahun, dan kabupaten/kota. Sajikan angka absolut serta tingkat per 100.000 penduduk dengan denominator dan tahun populasi yang jelas.</p><div class="item"><b>White collar crime</b><div class="muted">Korupsi, pencucian uang, penipuan, penggelapan, kejahatan perpajakan.</div></div><div class="item"><b>Blue collar crime</b><div class="muted">Pencurian, perampokan, penganiayaan, perusakan, dan tindak pidana jalanan.</div></div></div>
+<div class="card"><h2>Transparansi aset</h2><p class="muted">Catat temuan dugaan nominee sebagai isu yang perlu diverifikasi, bukan kesimpulan otomatis tentang pelanggaran hukum.</p><div class="item"><b>Elemen data</b><div class="muted">Lokasi aset, jenis aset, badan hukum terkait, dokumen pertanahan yang sah, sumber temuan, dan status pemeriksaan.</div></div><div class="item"><b>Standar bukti</b><div class="muted">Dokumen resmi, putusan pengadilan, pernyataan otoritas, dan konfirmasi pihak terkait.</div></div></div>
+</section>
+<section class="card"><h2>Alur tindak lanjut artikel berita</h2><ol><li>Arsipkan URL, judul, penerbit, tanggal, dan tanggal akses.</li><li>Periksa apakah berita merujuk pada laporan polisi, dakwaan, putusan, atau hanya dugaan.</li><li>Cari pembaruan dari kepolisian, kejaksaan, pengadilan, PPATK, ATR/BPN, atau instansi berwenang.</li><li>Catat status: belum diverifikasi, penyelidikan, penyidikan, penuntutan, putusan, atau inkracht.</li><li>Berikan ruang hak jawab, koreksi, dan riwayat perubahan.</li></ol></section>
+</main>
+<footer>Prototype antarmuka. Tidak memuat data kriminal aktual dan tidak menyatakan siapa pun bersalah. Publikasi data harus mematuhi hukum, perlindungan data pribadi, asas praduga tak bersalah, serta ketentuan penggunaan platform sumber.</footer>
+<script>
+const q=document.getElementById('q'), area=document.getElementById('area'), type=document.getElementById('type');
+[q,area,type].forEach(el=>el.addEventListener('input',()=>{}));
+</script>
+</body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jhawawell-netizen.github.io/bulakbalik/sitemap.xml

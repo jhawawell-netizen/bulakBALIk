@@ -22,8 +22,8 @@ main{max-width:1180px;margin:24px auto;padding:0 18px}.notice{background:#fff8e7
 </main><footer>Dashboard membaca basis data publik. Jika database belum dikonfigurasi, statistik ditampilkan sebagai belum tersedia—bukan nol palsu.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 /* Isi dengan Project URL dan publishable key dari Supabase. Jangan gunakan secret/service_role key di browser. */
-const SUPABASE_URL = "";
-const SUPABASE_PUBLISHABLE_KEY = "";
+const SUPABASE_URL = "https://xcgvcumgxtflnwrabymm.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mvKRmCfZT_RAOJk_PfTHyQ_CcV0D_LJ";
 const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('id-ID').format(n);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeLink=(url,title)=>{try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))return esc(title||'Sumber');return '<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(title||u.hostname)+'</a>'}catch{return esc(title||'Sumber')}};

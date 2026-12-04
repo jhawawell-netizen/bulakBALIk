@@ -1,24 +1,29 @@
-# bulakBALIk — Bali Crime & Asset Watch
+# bulakBALIk — Media & Public Issue Watch
 
-Dashboard GitHub Pages yang membaca statistik langsung dari Supabase.
+Dasbor pengamatan publikasi media dan percakapan publik tentang Bali. Sumber dapat berupa media online, kanal berita/video, serta unggahan media sosial yang dapat diakses publik.
 
-## Setup database
-1. Buat proyek Supabase.
-2. Buka SQL Editor dan jalankan seluruh isi `schema.sql`.
-3. Dari Project Settings → API Keys, salin Project URL dan **publishable key**.
-4. Masukkan keduanya ke konstanta `SUPABASE_URL` dan `SUPABASE_PUBLISHABLE_KEY` di `index.html`, lalu commit.
-5. Masukkan kasus, sumber, dan temuan aset melalui Supabase Table Editor menggunakan akun admin.
+## Model pengamatan
+- Pencatatan tidak menunggu verifikasi dari kepolisian, kejaksaan, pengadilan, atau instansi pemerintah.
+- Setiap item adalah **jejak pemberitaan/konten**, bukan otomatis bukti bahwa peristiwa atau tuduhan di dalamnya benar.
+- Label editorial membedakan belum diperiksa, tautan diperiksa, dan isi ditinjau. Label tersebut bukan pengesahan otoritas.
+- Statistik utama mengukur jumlah item publikasi per 100.000 penduduk pada wilayah dan rentang waktu yang dipilih.
+- Banyak artikel tentang satu peristiwa tetap dihitung sebagai beberapa item publikasi. Dashboard harus menyebutkan bahwa ini adalah intensitas pemberitaan, bukan jumlah perkara unik atau tingkat kriminalitas.
+- Untuk arsip windu/dekade, rasio per kapita tidak dihitung sebelum tersedia denominator populasi pada tahun kejadian yang sebanding.
+- Lokasi merujuk pada lokasi peristiwa sebagaimana disebut sumber, bukan otomatis asal atau domisili orang yang diberitakan.
+- Tidak ada peringkat etnis/suku. Jangan menyimpulkan sifat kelompok penduduk dari jumlah pemberitaan.
 
-## Fungsi dashboard
-- Menghitung kasus terverifikasi dan dalam penelusuran dari tabel `cases`.
-- Menghitung jumlah sumber dari tabel `sources`; beberapa artikel untuk satu perkara tidak menggandakan jumlah kasus.
-- Filter kata kunci, kabupaten/kota, dan kategori.
-- Statistik kategori dan daftar temuan aset.
+## Denominator penduduk
+Tabel `population_reference` berisi jumlah penduduk 2025 per kabupaten/kota, berdasarkan tabel BPS Provinsi Bali. Angka dibulatkan ke ribuan sesuai tampilan tabel sumber. Rasio terbaru memakai denominator 2025 sebagai pendekatan; tahun denominator ditampilkan di dashboard.
 
-## Keamanan dan batasan
+## Database
+- `news_archive`: arsip pemberitaan/konten.
+- `population_reference`: denominator penduduk per wilayah dan tahun.
+- `cases`, `sources`, `assets`, `perpetrator_origins`: arsip perkara/aset terdahulu; bukan metrik utama konsep baru.
+
+## Keamanan
 - Row Level Security aktif; publik hanya dapat membaca.
-- Tidak ada kebijakan insert/update/delete untuk anon/authenticated.
 - Jangan pernah memasukkan secret/service_role key ke HTML atau repository publik.
-- Versi ini **belum melakukan crawling berita otomatis**. Data perlu dimasukkan dan diverifikasi oleh admin. Dashboard tidak membuat angka atau tuduhan otomatis.
-- Statistik per kapita memerlukan denominator penduduk resmi dengan tahun/sumber yang jelas; belum dihitung oleh skema awal.
-- Publikasikan berdasarkan wilayah dan jenis perkara, bukan etnis/suku. Bedakan dugaan dari putusan.
+- Versi ini belum melakukan crawling otomatis. Konten perlu dimasukkan ke basis data; dashboard tidak mengarang data.
+
+## Setup
+Frontend GitHub Pages membaca data Supabase menggunakan Project URL dan publishable key. Jalankan `schema.sql` pada proyek baru, lalu isi konfigurasi di `index.html`.

@@ -85,9 +85,9 @@ function render(){
 async function load(){
  if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY){$('connection').textContent='Database belum dikonfigurasi. Buat proyek Supabase, jalankan schema.sql, lalu isi SUPABASE_URL dan SUPABASE_PUBLISHABLE_KEY di index.html.';$('connection').className='status error';$('rows').innerHTML='<tr><td colspan="5" class="empty">Database belum terhubung; statistik belum dapat dihitung.</td></tr>';$('case-total').textContent='Database belum terhubung';return}
  try{const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
- const [c,s,a,o,n,p,r]=await Promise.all([db.from('cases').select('*').order('created_at',{ascending:false}),db.from('sources').select('*'),db.from('assets').select('*').order('created_at',{ascending:false}),db.from('perpetrator_origins').select('*'),db.from('news_archive').select('*').order('published_at',{ascending:false}),db.from('population_reference').select('*').eq('population_year',2025),db.from('perpetrator_residence_observations').select('*')]);
- for(const r of [c,s,a,o,n,p,r])if(r.error)throw r.error;
- cases=c.data||[];sources=s.data||[];assets=a.data||[];origins=o.data||[];news=n.data||[];populations=p.data||[];residenceObservations=r.data||[];
+ const [c,s,a,o,n,p,residenceResult]=await Promise.all([db.from('cases').select('*').order('created_at',{ascending:false}),db.from('sources').select('*'),db.from('assets').select('*').order('created_at',{ascending:false}),db.from('perpetrator_origins').select('*'),db.from('news_archive').select('*').order('published_at',{ascending:false}),db.from('population_reference').select('*').eq('population_year',2025),db.from('perpetrator_residence_observations').select('*')]);
+ for(const response of [c,s,a,o,n,p,residenceResult])if(response.error)throw response.error;
+ cases=c.data||[];sources=s.data||[];assets=a.data||[];origins=o.data||[];news=n.data||[];populations=p.data||[];residenceObservations=residenceResult.data||[];
  $('source-count') && ($('source-count').textContent=fmt(sources.length+news.length));
  const cats=[...new Set(cases.map(x=>x.category).filter(Boolean))].sort();
  $('type').innerHTML='<option value="">Semua kategori</option>'+cats.map(x=>'<option>'+esc(x)+'</option>').join('');
